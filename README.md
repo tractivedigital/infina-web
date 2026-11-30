@@ -93,7 +93,9 @@ public/docs/           PDFs (privacy policy, charges, approved securities, terms
   (Plus Jakarta Sans) is self-hosted by `next/font`. First-screen content shows within 2.5 s even if scripts are slow
   (CSS safety animation), and below-the-fold content shows without JavaScript. Draft placeholders from the prototypes
   ("[Confirm]") were filled from the previous site or removed; the previous site's answers are in `faq-data.ts`.
-  The other pages (about, blogs, calculators, careers and so on) keep the previous design for now.
+  The header is one shared component, `components/v2/V2Header.tsx` (dropdowns on desktop, full-screen menu on phones,
+  menu items from `config/navigation.ts`). The other pages (about, blogs, calculators, careers and so on) keep the
+  previous design for now.
 - **Security headers** are set in `next.config.ts` (CSP that only allows this origin, HSTS, `X-Frame-Options`,
   `nosniff`, referrer and permissions policies). Only `/channel-partner` may be framed, and only by infina.co.in.
 

@@ -2,7 +2,7 @@ import '@/styles/v2/lap.css';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { V2Page } from '@/components/v2/V2Page';
 import { structuredData } from './structured-data';
-import { SiteNav } from './sections/SiteNav';
+import { V2Header } from '@/components/v2/V2Header';
 import { PageDock } from './sections/PageDock';
 import { Hero } from './sections/Hero';
 import { Calculator } from './sections/Calculator';
@@ -24,7 +24,7 @@ export function LapPage() {
   return (
     <V2Page page="lap">
       <JsonLd data={structuredData} />
-      <SiteNav />
+      <V2Header />
       <PageDock />
       <main>
         <Hero />

@@ -1,0 +1,271 @@
+/* Header menus for the redesigned pages. Uses the colour variables each page defines on its wrapper. */
+
+/* ---------- Desktop ---------- */
+[data-page^='v2-'] .vh-nav {
+  margin: 0 auto 0 20px;
+}
+[data-page^='v2-'] .vh-list {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-page^='v2-'] .vh-item {
+  position: relative;
+}
+[data-page^='v2-'] .vh-btn,
+[data-page^='v2-'] .vh-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--ink-muted);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+[data-page^='v2-'] .vh-btn:hover,
+[data-page^='v2-'] .vh-link:hover,
+[data-page^='v2-'] .vh-btn[aria-expanded='true'] {
+  color: var(--ink);
+  background: rgba(12, 36, 89, 0.06);
+}
+[data-page^='v2-'] .vh-btn[data-current],
+[data-page^='v2-'] .vh-link[aria-current='page'] {
+  color: var(--ink);
+}
+[data-page^='v2-'] .vh-chev {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  transition: transform 0.2s;
+}
+[data-page^='v2-'] .vh-btn[aria-expanded='true'] .vh-chev,
+[data-page^='v2-'] .vh-group[data-open='true'] > button .vh-chev {
+  transform: rotate(180deg);
+}
+
+[data-page^='v2-'] .vh-panel {
+  position: absolute;
+  top: 100%;
+  left: -6px;
+  z-index: 30;
+  min-width: 270px;
+  margin: 6px 0 0;
+  padding: 8px;
+  list-style: none;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 28px 60px -24px rgba(12, 36, 89, 0.3);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.18s,
+    transform 0.18s,
+    visibility 0s linear 0.18s;
+}
+/* Invisible bridge so the pointer can travel from the button to the panel without closing it. */
+[data-page^='v2-'] .vh-panel::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -8px;
+  height: 8px;
+}
+[data-page^='v2-'] .vh-item[data-open='true'] .vh-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+[data-page^='v2-'] .vh-panel a {
+  display: block;
+  padding: 11px 14px;
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+[data-page^='v2-'] .vh-panel a:hover,
+[data-page^='v2-'] .vh-panel a:focus-visible {
+  background: var(--paper);
+}
+[data-page^='v2-'] .vh-panel a[aria-current='page'] {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+/* ---------- Phones: burger + full-screen menu ---------- */
+[data-page^='v2-'] .vh-burger {
+  display: none;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  margin-left: -4px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+}
+[data-page^='v2-'] .vh-burger span {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--navy);
+  transition:
+    transform 0.25s,
+    top 0.25s;
+}
+[data-page^='v2-'] .vh-burger span:nth-child(1) {
+  top: 18px;
+}
+[data-page^='v2-'] .vh-burger span:nth-child(2) {
+  top: 25px;
+}
+[data-page^='v2-'] .vh-burger[aria-expanded='true'] span:nth-child(1) {
+  top: 21px;
+  transform: rotate(45deg);
+}
+[data-page^='v2-'] .vh-burger[aria-expanded='true'] span:nth-child(2) {
+  top: 21px;
+  transform: rotate(-45deg);
+}
+
+[data-page^='v2-'] .vh-drawer {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  [data-page^='v2-'] .vh-nav {
+    display: none;
+  }
+  [data-page^='v2-'] .vh-burger {
+    display: inline-block;
+  }
+  [data-page^='v2-'] .nav-inner {
+    gap: 12px;
+  }
+  [data-page^='v2-'] .nav[data-open='true'] {
+    background: #fff;
+    box-shadow: 0 1px 0 var(--line);
+  }
+
+  [data-page^='v2-'] .vh-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 19;
+    display: flex;
+    flex-direction: column;
+    padding: calc(76px + env(safe-area-inset-top, 0px) + 8px) 24px calc(24px + env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #fff;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition:
+      opacity 0.22s,
+      transform 0.22s,
+      visibility 0s linear 0.22s;
+  }
+  [data-page^='v2-'] .vh-drawer[data-open='true'] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+  [data-page^='v2-'] .vh-drawer nav {
+    display: flex;
+    flex-direction: column;
+  }
+  [data-page^='v2-'] .vh-group > button,
+  [data-page^='v2-'] .vh-plain {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 56px;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  [data-page^='v2-'] .vh-group .vh-chev {
+    width: 20px;
+    height: 20px;
+  }
+  [data-page^='v2-'] .vh-sub {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s ease;
+  }
+  [data-page^='v2-'] .vh-group[data-open='true'] .vh-sub {
+    grid-template-rows: 1fr;
+  }
+  [data-page^='v2-'] .vh-sub > ul {
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow: hidden;
+  }
+  [data-page^='v2-'] .vh-sub a {
+    display: block;
+    padding: 14px 0 14px 16px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-muted);
+    font-size: 17px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  [data-page^='v2-'] .vh-sub a[aria-current='page'] {
+    color: var(--blue);
+    font-weight: 600;
+  }
+  [data-page^='v2-'] .vh-foot {
+    display: grid;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 28px;
+  }
+  [data-page^='v2-'] .vh-foot .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-page^='v2-'] .vh-panel,
+  [data-page^='v2-'] .vh-drawer,
+  [data-page^='v2-'] .vh-sub,
+  [data-page^='v2-'] .vh-chev,
+  [data-page^='v2-'] .vh-burger span {
+    transition: none;
+  }
+}

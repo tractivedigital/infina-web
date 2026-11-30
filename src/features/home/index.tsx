@@ -2,7 +2,7 @@ import '@/styles/v2/home.css';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { V2Page } from '@/components/v2/V2Page';
 import { structuredData } from './structured-data';
-import { SiteNav } from './sections/SiteNav';
+import { V2Header } from '@/components/v2/V2Header';
 import { Hero } from './sections/Hero';
 import { Products } from './sections/Products';
 import { WhoWeServe } from './sections/WhoWeServe';
@@ -20,7 +20,7 @@ export function HomePage() {
   return (
     <V2Page page="home">
       <JsonLd data={structuredData} />
-      <SiteNav />
+      <V2Header />
       <main>
         <Hero />
         <Products />

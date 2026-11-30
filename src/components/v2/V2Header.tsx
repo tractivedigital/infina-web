@@ -21,8 +21,8 @@ const isCurrent = (pathname: string, href: string) => pathname === href.split('#
 /**
  * Header for the redesigned pages: dropdown menus on desktop, a full-screen menu on phones.
  * Dropdowns follow the disclosure pattern: each trigger is a button with `aria-expanded`, the links inside are plain
- * links (hidden from the tab order while closed). They open on click, Enter or Space, and on mouse hover; they close
- * on Escape, on outside click, on scroll, and when the page changes.
+ * links (hidden from the tab order while closed). They open only when clicked (or with Enter or Space) and close on a
+ * second click, on Escape, on outside click, on scroll, and when the page changes. Hovering does nothing.
  *
  * Open state lives in `data-*` attributes and React state, never in `className`: the page script adds `is-solid` to
  * the header while scrolling and React must not overwrite it.
@@ -34,7 +34,6 @@ export function V2Header() {
   const [openGroups, setOpenGroups] = useState<Set<MenuId>>(new Set());
   const burger = useRef<HTMLButtonElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
-  const closeTimer = useRef<number | undefined>(undefined);
 
   // Leaving the page closes everything.
   useEffect(() => {
@@ -81,17 +80,6 @@ export function V2Header() {
 
   const closeDrawer = useCallback(() => setDrawer(false), []);
 
-  const hoverOpen = (id: MenuId) => (e: React.PointerEvent) => {
-    if (e.pointerType !== 'mouse') return;
-    window.clearTimeout(closeTimer.current);
-    setOpenMenu(id);
-  };
-  const hoverClose = (e: React.PointerEvent) => {
-    if (e.pointerType !== 'mouse') return;
-    window.clearTimeout(closeTimer.current);
-    closeTimer.current = window.setTimeout(() => setOpenMenu(null), 150);
-  };
-
   const onItemKey = (e: KeyboardEvent<HTMLLIElement>, id: MenuId) => {
     const links = [...e.currentTarget.querySelectorAll<HTMLAnchorElement>('.vh-panel a')];
     const i = links.indexOf(document.activeElement as HTMLAnchorElement);
@@ -129,14 +117,7 @@ export function V2Header() {
                 const open = openMenu === menu.id;
                 const here = menu.items.some((i) => isCurrent(pathname, i.href));
                 return (
-                  <li
-                    key={menu.id}
-                    className="vh-item"
-                    data-open={open}
-                    onPointerEnter={hoverOpen(menu.id)}
-                    onPointerLeave={hoverClose}
-                    onKeyDown={(e) => onItemKey(e, menu.id)}
-                  >
+                  <li key={menu.id} className="vh-item" data-open={open} onKeyDown={(e) => onItemKey(e, menu.id)}>
                     <button
                       type="button"
                       className="vh-btn"
